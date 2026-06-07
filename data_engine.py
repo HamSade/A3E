@@ -13,6 +13,10 @@ class DataEngine:
         Uses Pandas under the hood to comfortably handle Streamlit's UploadedFile buffers.
         """
         table_name = "dataset"
+        # Reset buffer pointer if it's an uploaded file/BytesIO to allow multiple reads
+        if hasattr(file_path_or_buffer, 'seek'):
+            file_path_or_buffer.seek(0)
+            
         # Reading via pandas to easily support BytesIO from Streamlit
         df = pd.read_csv(file_path_or_buffer)
         self.con.register(table_name, df)
